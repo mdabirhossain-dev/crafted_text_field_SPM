@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "units": "pt",
+  "colors": {
+    "canvas": {
+      "light": "#F5F7FC",
+      "dark": "#101421",
+      "usage": "Screen behind fields"
+    },
+    "surface": {
+      "light": "#FFFFFF",
+      "dark": "#1B2130",
+      "usage": "Field and title cutout"
+    },
+    "well": {
+      "light": "#EDF1F8",
+      "dark": "#252E41",
+      "usage": "Filled wells and icon plates"
+    },
+    "ink": {
+      "light": "#172138",
+      "dark": "#F4F6FC",
+      "usage": "Value and primary title"
+    },
+    "secondary": {
+      "light": "#516078",
+      "dark": "#B6C2D9",
+      "usage": "Hint, prompt, counter"
+    },
+    "edge": {
+      "light": "#75829A",
+      "dark": "#8492AC",
+      "usage": "Resting edge and controls"
+    },
+    "accent": {
+      "light": "#3F50CF",
+      "dark": "#A7B4FF",
+      "usage": "Focus, caret and actions"
+    },
+    "violet": {
+      "light": "#7040BB",
+      "dark": "#C7A8FF",
+      "usage": "Secondary gradient stop"
+    },
+    "success": {
+      "light": "#087253",
+      "dark": "#5ADBAE",
+      "usage": "Valid or completed"
+    },
+    "warning": {
+      "light": "#8B5005",
+      "dark": "#FFCA78",
+      "usage": "Advisory, nonblocking"
+    },
+    "error": {
+      "light": "#BC283E",
+      "dark": "#FF94A1",
+      "usage": "Invalid, blocking"
+    },
+    "disabled": {
+      "light": "#5B667C",
+      "dark": "#A3AECA",
+      "usage": "Disabled content on well"
+    }
+  },
+  "sizes": {
+    "compact": [
+      44,
+      12,
+      8,
+      16,
+      8,
+      10
+    ],
+    "regular": [
+      56,
+      16,
+      12,
+      20,
+      10,
+      14
+    ],
+    "spacious": [
+      64,
+      20,
+      16,
+      22,
+      12,
+      18
+    ]
+  },
+  "sizeOrder": [
+    "minHeight",
+    "paddingX",
+    "paddingY",
+    "symbol",
+    "gap",
+    "radius"
+  ],
+  "motion": [
+    {
+      "event": "Focus / blur",
+      "durationMs": 180,
+      "effect": "Ease out. Interpolate the outside stroke and 3 pt halo. No layout shift."
+    },
+    {
+      "event": "Label",
+      "durationMs": 180,
+      "effect": "Move up by 9 pt and scale from 1 to 0.82 at the leading baseline. Float for focus or content."
+    },
+    {
+      "event": "Symbol",
+      "durationMs": 160,
+      "effect": "Scale 1 → 1.06 → 1. Orbit rotates its gap by 40° once."
+    },
+    {
+      "event": "Underline / rail",
+      "durationMs": 200,
+      "effect": "Grow along the logical axis. Reverse on blur."
+    },
+    {
+      "event": "Trailing action",
+      "durationMs": 120,
+      "effect": "Fade and scale 0.92 → 1 in a reserved slot."
+    },
+    {
+      "event": "Message / status",
+      "durationMs": 180,
+      "effect": "Crossfade with a 4 pt vertical move. Expand only for wrapped content."
+    },
+    {
+      "event": "Invalid submit",
+      "durationMs": 260,
+      "effect": "One horizontal sequence of 0, −4, +4, −2, +2, 0 pt. Only the first invalid field moves."
+    },
+    {
+      "event": "OTP commit",
+      "durationMs": 150,
+      "effect": "Scale the newly committed cell 0.96 → 1.04 → 1. One group change on paste."
+    },
+    {
+      "event": "Clear / undo",
+      "durationMs": 140,
+      "effect": "Crossfade the action. Never animate text or move the insertion point."
+    },
+    {
+      "event": "Completion",
+      "durationMs": 220,
+      "effect": "Draw the check once on a new success. Remain still thereafter."
+    }
+  ],
+  "spring": {
+    "response": 0.32,
+    "dampingFraction": 0.84
+  },
+  "asyncDebounceMs": 350,
+  "checkingDelayMs": 150,
+  "undoMs": 5000,
+  "hapticDeduplicationMs": 300,
+  "styles": [
+    {
+      "id": "adaptive",
+      "name": "Adaptive",
+      "radius": 14,
+      "spec": "Rounded surface with a leading symbol. Tint the symbol and strengthen the perimeter on focus.",
+      "source": "v2 name"
+    },
+    {
+      "id": "tile",
+      "name": "Tile",
+      "radius": 14,
+      "spec": "Group the symbol inside a 32 pt tonal rounded square. Fill the tile on focus.",
+      "source": "v2 name"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "radius": 18,
+      "spec": "Circle the symbol with a broken 30 pt ring. Turn the gap by 40° once on focus.",
+      "source": "v2 name"
+    },
+    {
+      "id": "rail",
+      "name": "Rail",
+      "radius": 10,
+      "spec": "Place a 4 pt stripe on the leading edge. Extend it from 45% to full height.",
+      "source": "v2 name"
+    },
+    {
+      "id": "split",
+      "name": "Split",
+      "radius": 12,
+      "spec": "Use a 48 pt tonal icon compartment with a full-height divider. Tint the compartment.",
+      "source": "v2 name"
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket",
+      "radius": 12,
+      "spec": "Inset semicircles at both edges and a perforated divider after the symbol. Emphasize the divider.",
+      "source": "v2 name"
+    },
+    {
+      "id": "brackets",
+      "name": "Brackets",
+      "radius": 4,
+      "spec": "Draw four 12 pt open corner marks. Extend each arm to 18 pt.",
+      "source": "v2 name"
+    },
+    {
+      "id": "outline",
+      "name": "Outline",
+      "radius": 12,
+      "spec": "Unfilled rectangle with one 1 pt stroke. Increase to 2 pt.",
+      "source": "proposed"
+    },
+    {
+      "id": "filled",
+      "name": "Filled",
+      "radius": 12,
+      "spec": "Tonal well with no resting stroke. Add an inset keyline on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "underline",
+      "name": "Underline",
+      "radius": 0,
+      "spec": "Transparent surface with a bottom rule. Expand the accent line from the leading edge.",
+      "source": "proposed"
+    },
+    {
+      "id": "floating",
+      "name": "Floating",
+      "radius": 14,
+      "spec": "Move the empty label up inside the shell on focus or content. Keep a 62 pt minimum.",
+      "source": "proposed"
+    },
+    {
+      "id": "notched",
+      "name": "Notched",
+      "radius": 12,
+      "spec": "Set a floating caption in a cutout on the top edge. Widen the cutout to the measured title.",
+      "source": "proposed"
+    },
+    {
+      "id": "capsule",
+      "name": "Capsule",
+      "radius": "pill",
+      "spec": "Fully rounded ends with 20 pt horizontal insets. Highlight the perimeter.",
+      "source": "proposed"
+    },
+    {
+      "id": "plain",
+      "name": "Plain",
+      "radius": 0,
+      "spec": "Bare native text and caption. Use a 2 pt focus underline across the field.",
+      "source": "proposed"
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "radius": 0,
+      "spec": "Crisp square outline. Draw a 3 pt bottom accent on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "soft",
+      "name": "Soft",
+      "radius": 18,
+      "spec": "Tinted surface with a diffuse focus halo and crisp foreground edge.",
+      "source": "proposed"
+    },
+    {
+      "id": "elevated",
+      "name": "Elevated",
+      "radius": 14,
+      "spec": "Raised surface with a 2 pt shadow offset. Increase elevation to 4 pt.",
+      "source": "proposed"
+    },
+    {
+      "id": "inset",
+      "name": "Inset",
+      "radius": 12,
+      "spec": "Recessed well with top and leading shading. Lighten the well on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "doubleLine",
+      "name": "Double line",
+      "radius": 10,
+      "spec": "Two parallel rules outside the content along the bottom. Separate them by 3 pt on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "dashed",
+      "name": "Dashed",
+      "radius": 12,
+      "spec": "Four-point dashes with 3 pt gaps on the perimeter. Resolve to a solid outline.",
+      "source": "proposed"
+    },
+    {
+      "id": "dotted",
+      "name": "Dotted",
+      "radius": 16,
+      "spec": "Round 2 pt dots along the outline. Close the gaps on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "gradient",
+      "name": "Gradient",
+      "radius": 16,
+      "spec": "Use a two-stop accent-to-violet perimeter. Shift the emphasis toward the leading corner.",
+      "source": "proposed"
+    },
+    {
+      "id": "material",
+      "name": "Material",
+      "radius": 18,
+      "spec": "Use native thin material over a calm surface and a keyline. Use a solid surface for reduced transparency.",
+      "source": "proposed"
+    },
+    {
+      "id": "monochrome",
+      "name": "Monochrome",
+      "radius": 8,
+      "spec": "Use ink and surface tones for neutral and focus states. Thicken the edge and keep semantic icons.",
+      "source": "proposed"
+    },
+    {
+      "id": "pillIcon",
+      "name": "Pill icon",
+      "radius": "pill",
+      "spec": "Anchor a contrasting circular symbol disk inside the leading end. Enlarge the disk by 4%.",
+      "source": "proposed"
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "radius": 14,
+      "spec": "Place a small title badge just above the leading edge. Fill its background on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "radius": 12,
+      "spec": "Set the title on a separate tonal strip across the top. Deepen the strip on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "inline",
+      "name": "Inline",
+      "radius": 10,
+      "spec": "Reserve a measured leading title column up to 35% width. Stack when less than 140 pt remains for editing.",
+      "source": "proposed"
+    },
+    {
+      "id": "stacked",
+      "name": "Stacked",
+      "radius": 14,
+      "spec": "Group a permanently visible caption and value within a 66 pt well. Highlight the caption.",
+      "source": "proposed"
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "radius": 6,
+      "spec": "Use tabular figures and a double baseline below the value. Align numbers trailing.",
+      "source": "proposed"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "radius": 8,
+      "spec": "Use a monospaced value with a leading chevron. Intensify the chevron without blinking.",
+      "source": "proposed"
+    },
+    {
+      "id": "searchBar",
+      "name": "Search bar",
+      "radius": "pill",
+      "spec": "Use a compact tonal capsule with a magnifier and reserved clear slot. Emphasize the lens.",
+      "source": "proposed"
+    },
+    {
+      "id": "cornerFold",
+      "name": "Corner fold",
+      "radius": 8,
+      "spec": "Fold the upper trailing corner into a 12 pt triangle. Tint the fold on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "ribbon",
+      "name": "Ribbon",
+      "radius": 12,
+      "spec": "Place a short horizontal accent tab across the top leading quarter. Grow to half width.",
+      "source": "proposed"
+    },
+    {
+      "id": "offset",
+      "name": "Offset",
+      "radius": 10,
+      "spec": "Offset a solid backing plate by 3 pt down and trailing. Bring it 2 pt closer on focus.",
+      "source": "proposed"
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "radius": 6,
+      "spec": "Use a thick tonal rectangular surround with an inset plain editing surface. Tint the surround.",
+      "source": "proposed"
+    },
+    {
+      "id": "spotlight",
+      "name": "Spotlight",
+      "radius": 16,
+      "spec": "Add a restrained radial wash behind the leading symbol and a solid focus keyline.",
+      "source": "proposed"
+    }
+  ]
+}

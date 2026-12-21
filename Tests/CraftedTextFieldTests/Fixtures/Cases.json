@@ -1,0 +1,360 @@
+[
+  {
+    "id": "C01",
+    "operation": "required",
+    "input": {
+      "text": "  \n"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C02",
+    "operation": "optionalEmail",
+    "input": {
+      "text": ""
+    },
+    "expected": "neutral"
+  },
+  {
+    "id": "C03",
+    "operation": "email",
+    "input": {
+      "text": "user+tag@example.com"
+    },
+    "expected": "valid"
+  },
+  {
+    "id": "C04",
+    "operation": "email",
+    "input": {
+      "text": "user@@example.com"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C05",
+    "operation": "email",
+    "input": {
+      "text": "sam ple@a.org"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C06",
+    "operation": "email",
+    "input": {
+      "text": "a@a..com"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C07",
+    "operation": "email",
+    "input": {
+      "text": "A.B@company.org"
+    },
+    "expected": "valid"
+  },
+  {
+    "id": "C08",
+    "operation": "regex",
+    "input": {
+      "pattern": "[A-Z]{2}-[0-9]{4}",
+      "text": "AB-1234"
+    },
+    "expected": "valid"
+  },
+  {
+    "id": "C09",
+    "operation": "regex",
+    "input": {
+      "pattern": "[A-Z]{2}-[0-9]{4}",
+      "text": "xAB-1234y"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C10",
+    "operation": "regex",
+    "input": {
+      "pattern": "[",
+      "text": "a"
+    },
+    "expected": "configurationError"
+  },
+  {
+    "id": "C11",
+    "operation": "phone",
+    "input": {
+      "text": "+880 1712-345678"
+    },
+    "expected": "valid"
+  },
+  {
+    "id": "C12",
+    "operation": "phone",
+    "input": {
+      "text": "123"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C13",
+    "operation": "otp",
+    "input": {
+      "length": 6,
+      "text": "০১ ২৩-৪৫"
+    },
+    "expected": "012345"
+  },
+  {
+    "id": "C14",
+    "operation": "otp",
+    "input": {
+      "length": 6,
+      "text": "٠١٢٣٤٥٦"
+    },
+    "expected": "012345"
+  },
+  {
+    "id": "C15",
+    "operation": "otp",
+    "input": {
+      "length": 4,
+      "text": "91-34 56"
+    },
+    "expected": "9134"
+  },
+  {
+    "id": "C16",
+    "operation": "otp",
+    "input": {
+      "length": 6,
+      "text": "000006"
+    },
+    "expected": "000006"
+  },
+  {
+    "id": "C17",
+    "operation": "graphemeCount",
+    "input": {
+      "text": "👨‍👩‍👧‍👦é"
+    },
+    "expected": 2
+  },
+  {
+    "id": "C18",
+    "operation": "hardInsert",
+    "input": {
+      "old": "ABCD",
+      "range": [
+        1,
+        3
+      ],
+      "replacement": "👩🏽‍💻xyz",
+      "limit": 4
+    },
+    "expected": "A👩🏽‍💻xD"
+  },
+  {
+    "id": "C19",
+    "operation": "softLimit",
+    "input": {
+      "text": "abcde",
+      "limit": 4
+    },
+    "expected": {
+      "text": "abcde",
+      "state": "invalid"
+    }
+  },
+  {
+    "id": "C20",
+    "operation": "amount",
+    "input": {
+      "text": "1234.5",
+      "locale": "en_US",
+      "currency": "BDT"
+    },
+    "expected": {
+      "decimal": "1234.5",
+      "display": "1,234.50"
+    }
+  },
+  {
+    "id": "C21",
+    "operation": "amount",
+    "input": {
+      "text": "1,25",
+      "locale": "de_DE",
+      "currency": "EUR"
+    },
+    "expected": {
+      "decimal": "1.25",
+      "display": "1,25"
+    }
+  },
+  {
+    "id": "C22",
+    "operation": "amount",
+    "input": {
+      "text": "1.234",
+      "locale": "en_US",
+      "currency": "USD"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C23",
+    "operation": "amount",
+    "input": {
+      "text": "12.7.9",
+      "locale": "en_US",
+      "currency": "USD"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C24",
+    "operation": "amount",
+    "input": {
+      "text": "-1",
+      "locale": "en_US",
+      "currency": "USD"
+    },
+    "expected": "invalid"
+  },
+  {
+    "id": "C25",
+    "operation": "undo",
+    "input": {
+      "sensitive": false,
+      "elapsedMs": 4999
+    },
+    "expected": true
+  },
+  {
+    "id": "C26",
+    "operation": "undo",
+    "input": {
+      "sensitive": false,
+      "elapsedMs": 5000
+    },
+    "expected": false
+  },
+  {
+    "id": "C27",
+    "operation": "undo",
+    "input": {
+      "sensitive": true,
+      "elapsedMs": 1
+    },
+    "expected": false
+  },
+  {
+    "id": "C28",
+    "operation": "undo",
+    "input": {
+      "sensitive": false,
+      "elapsedMs": 100,
+      "edited": true
+    },
+    "expected": false
+  },
+  {
+    "id": "C29",
+    "operation": "async",
+    "input": {
+      "edits": [
+        "A",
+        "B",
+        "A"
+      ],
+      "resultOrder": [
+        3,
+        1,
+        2
+      ]
+    },
+    "expected": 3
+  },
+  {
+    "id": "C30",
+    "operation": "form",
+    "input": {
+      "fields": [
+        "email",
+        "name",
+        "password"
+      ],
+      "invalid": [
+        "password",
+        "email"
+      ],
+      "excluded": []
+    },
+    "expected": "email"
+  },
+  {
+    "id": "C31",
+    "operation": "form",
+    "input": {
+      "fields": [
+        "email",
+        "name",
+        "password"
+      ],
+      "invalid": [
+        "password",
+        "email"
+      ],
+      "excluded": [
+        "email"
+      ]
+    },
+    "expected": "password"
+  },
+  {
+    "id": "C32",
+    "operation": "feedback",
+    "input": {
+      "policy": "validation",
+      "events": [
+        "focus",
+        "typing",
+        "failedSubmit",
+        "rerender"
+      ]
+    },
+    "expected": [
+      "error"
+    ]
+  },
+  {
+    "id": "C33",
+    "operation": "feedback",
+    "input": {
+      "policy": "off",
+      "events": [
+        "reveal",
+        "undo",
+        "success"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "C34",
+    "operation": "feedback",
+    "input": {
+      "policy": "automatic",
+      "events": [
+        "pasteSixDigits",
+        "rerender"
+      ]
+    },
+    "expected": [
+      "otpCompletion"
+    ]
+  }
+]
